@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juegos de La Burriquita</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- MENÚ PRINCIPAL -->
+  <section id="vista-menu" class="vista activa">
+    <header class="menu-header">
+      <div class="hero-marco">
+        <img src="img/burriquita.jpg" alt="La Burriquita" />
+      </div>
+      <h1>JUEGOS DE LA BURRIQUITA</h1>
+      <p>Haz clic o toca un juego para comenzar</p>
+    </header>
+
+    <main class="tarjetas-grid">
+      <button class="tarjeta" data-juego="rompecabezas" style="--borde: #f08c1e;">
+        <img src="img/icono_rompecabezas.jpg" alt="Rompecabezas" />
+        <span>ROMPECABEZAS</span>
+      </button>
+
+      <button class="tarjeta" data-juego="laberinto" style="--borde: #1ea573;">
+        <img src="img/icono_laberinto.jpg" alt="Laberinto" />
+        <span>LABERINTO</span>
+      </button>
+
+      <button class="tarjeta" data-juego="colorear" style="--borde: #2d82d7;">
+        <img src="img/icono_colorear.jpg" alt="Colorear" />
+        <span>COLOREAR</span>
+      </button>
+    </main>
+  </section>
+
+  <!-- MÓDULO 1: ROMPECABEZAS -->
+  <section id="vista-rompecabezas" class="vista">
+    <div class="barra-superior">
+      <h2 id="puzzle-estado">Arrastra las piezas al tablero para armar la imagen</h2>
+      <div class="acciones-barra">
+        <button id="btn-puzzle-reiniciar" class="btn-secundario">MEZCLAR</button>
+        <button class="btn-salir" data-volver>SALIR AL MENÚ</button>
+      </div>
+    </div>
+
+    <div class="puzzle-layout">
+      <div class="puzzle-tablero-wrap">
+        <div id="puzzle-tablero" class="puzzle-tablero"></div>
+      </div>
+
+      <div class="puzzle-lateral">
+        <div class="modelo-box">
+          <h3>Modelo:</h3>
+          <img src="img/burriquita.jpg" alt="Modelo guía" />
+        </div>
+        <div id="puzzle-piezas" class="puzzle-piezas"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 2: LABERINTO -->
+  <section id="vista-laberinto" class="vista">
+    <div class="barra-superior">
+      <h2 id="lab-hud">VIDAS: 5 / 5 | Lleva a La Burriquita a la bandera</h2>
+      <div class="acciones-barra">
+        <button id="btn-lab-reiniciar" class="btn-secundario">REINICIAR</button>
+        <button class="btn-salir" data-volver>SALIR AL MENÚ</button>
+      </div>
+    </div>
+
+    <div class="laberinto-layout">
+      <div class="canvas-wrap">
+        <canvas id="canvas-laberinto" width="500" height="500"></canvas>
+      </div>
+
+      <div class="controles-direccionales">
+        <div class="fila-ctrl">
+          <button class="btn-dir" data-dr="-1" data-dc="0">▲ ARRIBA</button>
+        </div>
+        <div class="fila-ctrl">
+          <button class="btn-dir" data-dr="0" data-dc="-1">◀ IZQ</button>
+          <button class="btn-dir" data-dr="1" data-dc="0">▼ ABAJO</button>
+          <button class="btn-dir" data-dr="0" data-dc="1">DER ▶</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULO 3: COLOREAR -->
+  <section id="vista-colorear" class="vista">
+    <div class="barra-superior">
+      <h2>Selecciona un color y toca la parte que quieras pintar</h2>
+      <div class="acciones-barra">
+        <button id="btn-colorear-limpiar" class="btn-secundario">LIMPIAR DIBUJO</button>
+        <button class="btn-salir" data-volver>SALIR AL MENÚ</button>
+      </div>
+    </div>
+
+    <div class="colorear-layout">
+      <div class="lienzo-wrap">
+        <canvas id="canvas-colorear" width="820" height="615"></canvas>
+      </div>
+
+      <aside class="colorear-panel">
+        <div class="modelo-box">
+          <h3>Modelo:</h3>
+          <img src="img/burriquita.jpg" alt="Modelo a color" />
+        </div>
+
+        <div class="paleta-box">
+          <h3>Elige un color:</h3>
+          <div id="paleta-colores" class="paleta-grid"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
